@@ -973,14 +973,19 @@ class ProfileTab extends StatelessWidget {
     );
   }
 }
-class  extends StatelessWidget {
-  const ({super.key});
-
+class TransactionsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('سجل المعاملات'),
+        centerTitle: true,
+      ),
+      body: TransactionsTab(),
+    );
   }
 }
+
 
 
 
