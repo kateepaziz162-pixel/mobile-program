@@ -18,4 +18,21 @@ class MyWalletApp extends StatelessWidget {
           foregroundColor: Colors.white,
         ),
       ),
-        
+      home: LoginPage(),
+      routes: {
+        '/login': (context) => LoginPage(),
+        '/register': (context) => RegisterPage(),
+        '/dashboard': (context) => DashboardPage(),
+        '/transactions': (context) => TransactionsPage(),
+        '/profile': (context) => ProfilePage(),
+      },
+    );
+  }
+}
+
+class LoginPage extends StatefulWidget {
+  @override
+  _LoginPageState createState() => _LoginPageState();
+}
+
+
