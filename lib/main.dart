@@ -465,6 +465,120 @@ class TransactionsTab extends StatelessWidget {
   }
 }
 
+class ProfileTab extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      padding: EdgeInsets.all(16),
+      child: Column(
+        children: [
+          // صورة الملف الشخصي
+          CircleAvatar(
+            radius: 50,
+            backgroundColor: Color(0xFF2C3E50),
+            child: Icon(Icons.person, size: 50, color: Colors.white),
+          ),
+          SizedBox(height: 16),
+          Text(
+            'أحمد محمد',
+            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+          ),
+          Text(
+            'ahmed@example.com',
+            style: TextStyle(fontSize: 16, color: Colors.grey),
+          ),
+          SizedBox(height: 30),
+          // معلومات الحساب
+          Card(
+            child: Column(
+              children: [
+                ListTile(
+                  leading: Icon(Icons.person_outline, color: Color(0xFF2C3E50)),
+                  title: Text('المعلومات الشخصية'),
+                  trailing: Icon(Icons.arrow_forward_ios),
+                  onTap: () {},
+                ),
+                Divider(),
+                ListTile(
+                  leading: Icon(Icons.security, color: Color(0xFF2C3E50)),
+                  title: Text('الأمان'),
+                  trailing: Icon(Icons.arrow_forward_ios),
+                  onTap: () {},
+                ),
+                Divider(),
+                ListTile(
+                  leading: Icon(Icons.credit_card, color: Color(0xFF2C3E50)),
+                  title: Text('البطاقات المصرفية'),
+                  trailing: Icon(Icons.arrow_forward_ios),
+                  onTap: () {},
+                ),
+                Divider(),
+                ListTile(
+                  leading: Icon(Icons.history, color: Color(0xFF2C3E50)),
+                  title: Text('سجل المعاملات'),
+                  trailing: Icon(Icons.arrow_forward_ios),
+                  onTap: () {
+                    Navigator.push(context, MaterialPageRoute(builder: (context) => TransactionsPage()));
+                  },
+                ),
+              ],
+            ),
+          ),
+          SizedBox(height: 20),
+          // إعدادات إضافية
+          Card(
+            child: Column(
+              children: [
+                ListTile(
+                  leading: Icon(Icons.notifications, color: Color(0xFF2C3E50)),
+                  title: Text('الإشعارات'),
+                  trailing: Switch(value: true, onChanged: (value) {}),
+                ),
+                Divider(),
+                ListTile(
+                  leading: Icon(Icons.language, color: Color(0xFF2C3E50)),
+                  title: Text('اللغة'),
+                  trailing: Text('العربية', style: TextStyle(color: Colors.grey)),
+                  onTap: () {},
+                ),
+                Divider(),
+                ListTile(
+                  leading: Icon(Icons.help, color: Color(0xFF2C3E50)),
+                  title: Text('المساعدة والدعم'),
+                  trailing: Icon(Icons.arrow_forward_ios),
+                  onTap: () {},
+                ),
+                Divider(),
+                ListTile(
+                  leading: Icon(Icons.info, color: Color(0xFF2C3E50)),
+                  title: Text('عن التطبيق'),
+                  trailing: Icon(Icons.arrow_forward_ios),
+                  onTap: () {},
+                ),
+              ],
+            ),
+          ),
+          SizedBox(height: 20),
+          // زر تسجيل الخروج
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: () {
+                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => LoginPage()));
+              },
+              child: Text('تسجيل الخروج'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Color(0xFFE74C3C),
+                foregroundColor: Colors.white,
+                padding: EdgeInsets.symmetric(vertical: 16),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
 
 
 
