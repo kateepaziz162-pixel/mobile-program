@@ -298,6 +298,301 @@ class HomeTab extends StatelessWidget {
               child: Text('عرض الكل'),
             ),
           ],
+<<<<<<< Updated upstream
+=======
+        ),
+            SizedBox(height: 10),
+            // قائمة المعاملات
+            ListView.separated(
+              shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
+              itemCount: 5,
+              separatorBuilder: (context, index) => Divider(),
+              itemBuilder: (context, index) {
+                return ListTile(
+                  leading: CircleAvatar(
+                    backgroundColor: index % 2 == 0 ? Color(0xFFE74C3C) : Color(0xFF2ECC71),
+                    child: Icon(
+                      index % 2 == 0 ? Icons.arrow_upward : Icons.arrow_downward,
+                      color: Colors.white,
+                    ),
+                  ),
+                  title: Text(index % 2 == 0 ? 'تحويل إلى أحمد' : 'تحويل من محمد'),
+                  subtitle: Text('2023-12-0${index + 1}'),
+                  trailing: Text(
+                    index % 2 == 0 ? '-500.00 ر.س' : '+1,200.00 ر.س',
+                    style: TextStyle(
+                      color: index % 2 == 0 ? Color(0xFFE74C3C) : Color(0xFF2ECC71),
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
+    );
+  }
+
+  Widget _buildActionButton(IconData icon, String label) {
+    return Column(
+      children: [
+        CircleAvatar(
+          radius: 25,
+          backgroundColor: Color(0xFF2C3E50).withOpacity(0.1),
+          child: Icon(icon, color: Color(0xFF2C3E50)),
+        ),
+        SizedBox(height: 5),
+        Text(label, style: TextStyle(fontSize: 12)),
+      ],
+    );
+  }
+}
+
+class TransactionsTab extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar(
+            expandedHeight: 150,
+            flexibleSpace: FlexibleSpaceBar(
+              title: Text('سجل المعاملات'),
+              background: Container(color: Color(0xFF2C3E50)),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      decoration: InputDecoration(
+                        hintText: 'ابحث في المعاملات',
+                        prefixIcon: Icon(Icons.search),
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 10),
+                  PopupMenuButton(
+                    itemBuilder: (context) => [
+                      PopupMenuItem(child: Text('جميع المعاملات')),
+                      PopupMenuItem(child: Text('الإيداعات')),
+                      PopupMenuItem(child: Text('السحوبات')),
+                    ],
+                    child: Container(
+                      padding: EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        border: Border.all(color: Colors.grey),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: Icon(Icons.filter_list),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          SliverList(
+            delegate: SliverChildBuilderDelegate(
+                  (context, index) {
+                return Card(
+                  margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  child: ListTile(
+                    leading: CircleAvatar(
+                      backgroundColor: index % 3 == 0
+                          ? Color(0xFF3498DB)
+                          : index % 3 == 1
+                          ? Color(0xFF2ECC71)
+                          : Color(0xFFE74C3C),
+                      child: Icon(
+                        index % 3 == 0
+                            ? Icons.phone_iphone
+                            : index % 3 == 1
+                            ? Icons.electric_bolt
+                            : Icons.shopping_cart,
+                        color: Colors.white,
+                      ),
+                    ),
+                    title: Text(
+                      index % 3 == 0
+                          ? 'شحن رصيد'
+                          : index % 3 == 1
+                          ? 'دفع فاتورة الكهرباء'
+                          : 'شراء من المتجر',
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    subtitle: Text('2023-12-${10 - index}'),
+                    trailing: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          index % 3 == 0
+                              ? '-50.00 ر.س'
+                              : index % 3 == 1
+                              ? '-230.00 ر.س'
+                              : '-85.50 ر.س',
+                          style: TextStyle(
+                            color: Color(0xFFE74C3C),
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        Text(
+                          index % 3 == 0
+                              ? 'نجحت'
+                              : index % 3 == 1
+                              ? 'قيد الانتظار'
+                              : 'نجحت',
+                          style: TextStyle(
+                            color: index % 3 == 1 ? Colors.orange : Colors.green,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+              childCount: 10,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class ProfileTab extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      padding: EdgeInsets.all(16),
+      child: Column(
+        children: [
+          // صورة الملف الشخصي
+          CircleAvatar(
+            radius: 50,
+            backgroundColor: Color(0xFF2C3E50),
+            child: Icon(Icons.person, size: 50, color: Colors.white),
+          ),
+          SizedBox(height: 16),
+          Text(
+            'أحمد محمد',
+            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+          ),
+          Text(
+            'ahmed@example.com',
+            style: TextStyle(fontSize: 16, color: Colors.grey),
+          ),
+          SizedBox(height: 30),
+          // معلومات الحساب
+          Card(
+            child: Column(
+              children: [
+                ListTile(
+                  leading: Icon(Icons.person_outline, color: Color(0xFF2C3E50)),
+                  title: Text('المعلومات الشخصية'),
+                  trailing: Icon(Icons.arrow_forward_ios),
+                  onTap: () {},
+                ),
+                Divider(),
+                ListTile(
+                  leading: Icon(Icons.security, color: Color(0xFF2C3E50)),
+                  title: Text('الأمان'),
+                  trailing: Icon(Icons.arrow_forward_ios),
+                  onTap: () {},
+                ),
+                Divider(),
+                ListTile(
+                  leading: Icon(Icons.credit_card, color: Color(0xFF2C3E50)),
+                  title: Text('البطاقات المصرفية'),
+                  trailing: Icon(Icons.arrow_forward_ios),
+                  onTap: () {},
+                ),
+                Divider(),
+                ListTile(
+                  leading: Icon(Icons.history, color: Color(0xFF2C3E50)),
+                  title: Text('سجل المعاملات'),
+                  trailing: Icon(Icons.arrow_forward_ios),
+                  onTap: () {
+                    Navigator.push(context, MaterialPageRoute(builder: (context) => TransactionsPage()));
+                  },
+                ),
+              ],
+            ),
+          ),
+          SizedBox(height: 20),
+          // إعدادات إضافية
+          Card(
+            child: Column(
+              children: [
+                ListTile(
+                  leading: Icon(Icons.notifications, color: Color(0xFF2C3E50)),
+                  title: Text('الإشعارات'),
+                  trailing: Switch(value: true, onChanged: (value) {}),
+                ),
+                Divider(),
+                ListTile(
+                  leading: Icon(Icons.language, color: Color(0xFF2C3E50)),
+                  title: Text('اللغة'),
+                  trailing: Text('العربية', style: TextStyle(color: Colors.grey)),
+                  onTap: () {},
+                ),
+                Divider(),
+                ListTile(
+                  leading: Icon(Icons.help, color: Color(0xFF2C3E50)),
+                  title: Text('المساعدة والدعم'),
+                  trailing: Icon(Icons.arrow_forward_ios),
+                  onTap: () {},
+                ),
+                Divider(),
+                ListTile(
+                  leading: Icon(Icons.info, color: Color(0xFF2C3E50)),
+                  title: Text('عن التطبيق'),
+                  trailing: Icon(Icons.arrow_forward_ios),
+                  onTap: () {},
+                ),
+              ],
+            ),
+          ),
+          SizedBox(height: 20),
+          // زر تسجيل الخروج
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: () {
+                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => LoginPage()));
+              },
+              child: Text('تسجيل الخروج'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Color(0xFFE74C3C),
+                foregroundColor: Colors.white,
+                padding: EdgeInsets.symmetric(vertical: 16),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+class TransactionsPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('سجل المعاملات'),
+        centerTitle: true,
+      ),
+      body: TransactionsTab(),
+    );
+  }
+}
+>>>>>>> Stashed changes
 
 
 
