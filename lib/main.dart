@@ -669,7 +669,10 @@ class HomeTab extends StatelessWidget {
           physics: NeverScrollableScrollPhysics(),
           crossAxisCount: 3,
           children: [
-            
+            _buildActionButton(Icons.mobile_friendly, 'شحن رصيد'),
+            _buildActionButton(Icons.receipt, 'دفع فاتورة'),
+
+
           ],
         ),
         SizedBox(height: 20),
