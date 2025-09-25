@@ -671,6 +671,8 @@ class HomeTab extends StatelessWidget {
           children: [
             _buildActionButton(Icons.mobile_friendly, 'شحن رصيد'),
             _buildActionButton(Icons.receipt, 'دفع فاتورة'),
+            _buildActionButton(Icons.swap_horiz, 'تحويل'),
+            _buildActionButton(Icons.qr_code, 'مسح QR'),
 
 
           ],
