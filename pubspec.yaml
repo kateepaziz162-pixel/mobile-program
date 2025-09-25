@@ -1,0 +1,40 @@
+name: my_wallet
+description: تطبيق محفظة مالية آمن
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.2
+  crypto: any
+
+  # الأمان والتشفير - إضافة هذه المكتبات
+  flutter_secure_storage: any
+  encrypt: any
+  local_auth: any
+  biometric_storage: any
+  dio: any
+
+  # أخرى
+  provider: any
+  http: any
+  intl: any
+  shared_preferences: any
+  image_picker: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/icons/
