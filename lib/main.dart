@@ -674,7 +674,9 @@ class HomeTab extends StatelessWidget {
             _buildActionButton(Icons.swap_horiz, 'تحويل'),
             _buildActionButton(Icons.qr_code, 'مسح QR'),
             _buildActionButton(Icons.history, 'السجل'),
-           
+            _buildActionButton(Icons.settings, 'الإعدادات'),
+
+
 
 
           ],
