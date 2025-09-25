@@ -213,5 +213,259 @@ class _DashboardPageState extends State<DashboardPage> {
 }
 
 
+class HomeTab extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+        padding: EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+          // بطاقة الرصيد
+          Card(
+          elevation: 4,
+          child: Padding(
+            padding: EdgeInsets.all(20),
+            child: Column(
+              children: [
+                Text(
+                  'الرصيد الحالي',
+                  style: TextStyle(fontSize: 18, color: Colors.grey[700]),
+                ),
+                SizedBox(height: 10),
+                Text(
+                  '12,500.75 ر.س',
+                  style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Color(0xFF2C3E50)),
+                ),
+                SizedBox(height: 20),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    ElevatedButton.icon(
+                      onPressed: () {},
+                      icon: Icon(Icons.arrow_upward),
+                      label: Text('إرسال'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Color(0xFF3498DB),
+                      ),
+                    ),
+                    ElevatedButton.icon(
+                      onPressed: () {},
+                      icon: Icon(Icons.arrow_downward),
+                      label: Text('استقبال'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Color(0xFF2ECC71),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+        SizedBox(height: 20),
+        // الإجراءات السريعة
+        Text(
+          'الإجراءات السريعة',
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        ),
+        SizedBox(height: 10),
+        GridView.count(
+          shrinkWrap: true,
+          physics: NeverScrollableScrollPhysics(),
+          crossAxisCount: 3,
+          children: [
+            _buildActionButton(Icons.mobile_friendly, 'شحن رصيد'),
+            _buildActionButton(Icons.receipt, 'دفع فاتورة'),
+            _buildActionButton(Icons.swap_horiz, 'تحويل'),
+            _buildActionButton(Icons.qr_code, 'مسح QR'),
+            _buildActionButton(Icons.history, 'السجل'),
+            _buildActionButton(Icons.settings, 'الإعدادات'),
+          ],
+        ),
+        SizedBox(height: 20),
+        // آخر المعاملات
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              'آخر المعاملات',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.push(context, MaterialPageRoute(builder: (context) => TransactionsPage()));
+              },
+              child: Text('عرض الكل'),
+            ),
+          ],
+        ),
+            SizedBox(height: 10),
+            // قائمة المعاملات
+            ListView.separated(
+              shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
+              itemCount: 5,
+              separatorBuilder: (context, index) => Divider(),
+              itemBuilder: (context, index) {
+                return ListTile(
+                  leading: CircleAvatar(
+                    backgroundColor: index % 2 == 0 ? Color(0xFFE74C3C) : Color(0xFF2ECC71),
+                    child: Icon(
+                      index % 2 == 0 ? Icons.arrow_upward : Icons.arrow_downward,
+                      color: Colors.white,
+                    ),
+                  ),
+                  title: Text(index % 2 == 0 ? 'تحويل إلى أحمد' : 'تحويل من محمد'),
+                  subtitle: Text('2023-12-0${index + 1}'),
+                  trailing: Text(
+                    index % 2 == 0 ? '-500.00 ر.س' : '+1,200.00 ر.س',
+                    style: TextStyle(
+                      color: index % 2 == 0 ? Color(0xFFE74C3C) : Color(0xFF2ECC71),
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
+    );
+  }
+
+  Widget _buildActionButton(IconData icon, String label) {
+    return Column(
+      children: [
+        CircleAvatar(
+          radius: 25,
+          backgroundColor: Color(0xFF2C3E50).withOpacity(0.1),
+          child: Icon(icon, color: Color(0xFF2C3E50)),
+        ),
+        SizedBox(height: 5),
+        Text(label, style: TextStyle(fontSize: 12)),
+      ],
+    );
+  }
+}
+
+class TransactionsTab extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar(
+            expandedHeight: 150,
+            flexibleSpace: FlexibleSpaceBar(
+              title: Text('سجل المعاملات'),
+              background: Container(color: Color(0xFF2C3E50)),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      decoration: InputDecoration(
+                        hintText: 'ابحث في المعاملات',
+                        prefixIcon: Icon(Icons.search),
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 10),
+                  PopupMenuButton(
+                    itemBuilder: (context) => [
+                      PopupMenuItem(child: Text('جميع المعاملات')),
+                      PopupMenuItem(child: Text('الإيداعات')),
+                      PopupMenuItem(child: Text('السحوبات')),
+                    ],
+                    child: Container(
+                      padding: EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        border: Border.all(color: Colors.grey),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: Icon(Icons.filter_list),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          SliverList(
+            delegate: SliverChildBuilderDelegate(
+                  (context, index) {
+                return Card(
+                  margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  child: ListTile(
+                    leading: CircleAvatar(
+                      backgroundColor: index % 3 == 0
+                          ? Color(0xFF3498DB)
+                          : index % 3 == 1
+                          ? Color(0xFF2ECC71)
+                          : Color(0xFFE74C3C),
+                      child: Icon(
+                        index % 3 == 0
+                            ? Icons.phone_iphone
+                            : index % 3 == 1
+                            ? Icons.electric_bolt
+                            : Icons.shopping_cart,
+                        color: Colors.white,
+                      ),
+                    ),
+                    title: Text(
+                      index % 3 == 0
+                          ? 'شحن رصيد'
+                          : index % 3 == 1
+                          ? 'دفع فاتورة الكهرباء'
+                          : 'شراء من المتجر',
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    subtitle: Text('2023-12-${10 - index}'),
+                    trailing: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          index % 3 == 0
+                              ? '-50.00 ر.س'
+                              : index % 3 == 1
+                              ? '-230.00 ر.س'
+                              : '-85.50 ر.س',
+                          style: TextStyle(
+                            color: Color(0xFFE74C3C),
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        Text(
+                          index % 3 == 0
+                              ? 'نجحت'
+                              : index % 3 == 1
+                              ? 'قيد الانتظار'
+                              : 'نجحت',
+                          style: TextStyle(
+                            color: index % 3 == 1 ? Colors.orange : Colors.green,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+              childCount: 10,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+
+
 
 
