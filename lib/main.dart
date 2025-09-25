@@ -212,6 +212,93 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 }
 
+class HomeTab extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+        padding: EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+          // بطاقة الرصيد
+          Card(
+          elevation: 4,
+          child: Padding(
+            padding: EdgeInsets.all(20),
+            child: Column(
+              children: [
+                Text(
+                  'الرصيد الحالي',
+                  style: TextStyle(fontSize: 18, color: Colors.grey[700]),
+                ),
+                SizedBox(height: 10),
+                Text(
+                  '12,500.75 ر.س',
+                  style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Color(0xFF2C3E50)),
+                ),
+                SizedBox(height: 20),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    ElevatedButton.icon(
+                      onPressed: () {},
+                      icon: Icon(Icons.arrow_upward),
+                      label: Text('إرسال'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Color(0xFF3498DB),
+                      ),
+                    ),
+                    ElevatedButton.icon(
+                      onPressed: () {},
+                      icon: Icon(Icons.arrow_downward),
+                      label: Text('استقبال'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Color(0xFF2ECC71),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+        SizedBox(height: 20),
+        // الإجراءات السريعة
+        Text(
+          'الإجراءات السريعة',
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        ),
+        SizedBox(height: 10),
+        GridView.count(
+          shrinkWrap: true,
+          physics: NeverScrollableScrollPhysics(),
+          crossAxisCount: 3,
+          children: [
+            _buildActionButton(Icons.mobile_friendly, 'شحن رصيد'),
+            _buildActionButton(Icons.receipt, 'دفع فاتورة'),
+            _buildActionButton(Icons.swap_horiz, 'تحويل'),
+            _buildActionButton(Icons.qr_code, 'مسح QR'),
+            _buildActionButton(Icons.history, 'السجل'),
+            _buildActionButton(Icons.settings, 'الإعدادات'),
+          ],
+        ),
+        SizedBox(height: 20),
+        // آخر المعاملات
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              'آخر المعاملات',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.push(context, MaterialPageRoute(builder: (context) => TransactionsPage()));
+              },
+              child: Text('عرض الكل'),
+            ),
+          ],
+
 
 
 
