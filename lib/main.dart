@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:provider/provider.dart';
 import 'package:biometric_storage/biometric_storage.dart';
+import 'package:crypto/crypto.dart';
 
 void main() {
   runApp(MyWalletApp());
